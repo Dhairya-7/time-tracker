@@ -1,0 +1,9 @@
+node_modules/
+dist/
+.env
+logs/
+log-config.json
+coverage/
+# PM2
+.pm2/
+pm2-logs/
