@@ -215,8 +215,10 @@ export class ProjectsComponent implements OnInit {
   }
 
   async deleteProject(p: Project): Promise<void> {
-    const ok = await this.confirm.confirm({ title: 'Delete Project', message: `Delete "${p.name}"? This cannot be undone.`, type: 'danger' });
+    // Alert user about cascading deletion
+    const ok = await this.confirm.confirm({ title: 'Delete Project', message: `Deleting project "${p.name}" will also delete all related tickets, sprints, activity logs, sessions, saved filters, and edit requests for this project.\n\nThis cannot be undone.`, type: 'danger' });
     if (!ok) return;
+
     this.projectService.deleteProject(p._id).subscribe({
       next: (r) => { this.toast.success(r.message); this.loadProjects(); },
       error: (e) => this.toast.error(e.error?.error || 'Failed'),

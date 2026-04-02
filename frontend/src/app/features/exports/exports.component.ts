@@ -119,9 +119,9 @@ import { Project, Sprint, SavedFilter } from '@core/models/interfaces';
           <div class="filter-item" *ngFor="let f of savedFilters">
             <div class="filter-info">
               <strong>{{ f.name }}</strong>
-              <span class="filter-detail" *ngIf="f.filters.projectId">Project: {{ getProjectKey(f.filters.projectId) }}</span>
-              <span class="filter-detail" *ngIf="f.filters.status">Status: {{ f.filters.status }}</span>
-              <span class="filter-detail" *ngIf="f.filters.keyword">Keyword: {{ f.filters.keyword }}</span>
+              <span class="filter-detail" *ngIf="f.filters && f.filters.projectId">Project: {{ getProjectKey(f.filters.projectId) }}</span>
+              <span class="filter-detail" *ngIf="f.filters && f.filters.status">Status: {{ f.filters.status }}</span>
+              <span class="filter-detail" *ngIf="f.filters && f.filters.keyword">Keyword: {{ f.filters.keyword }}</span>
             </div>
             <div class="filter-actions">
               <button class="btn btn-sm btn-outline" (click)="applyFilter(f)">Apply</button>

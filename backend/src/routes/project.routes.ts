@@ -131,7 +131,17 @@ router.delete('/:id', requireParamId(), requireAdmin, async (req: AuthRequest, r
       res.status(404).json({ error: 'Project not found' });
       return;
     }
-    res.json({ message: `Project "${project.name}" deleted` });
+    // Cascade delete related data
+    const projectId = project._id;
+    await Promise.all([
+      require('../models/ticket.model').Ticket.deleteMany({ projectId }),
+      require('../models/sprint.model').Sprint.deleteMany({ projectId }),
+      require('../models/activity-log.model').ActivityLog.deleteMany({ projectId }),
+      require('../models/session.model').Session.deleteMany({ projectId }),
+      require('../models/saved-filter.model').SavedFilter.deleteMany({ 'filters.projectId': String(projectId) }),
+      require('../models/edit-request.model').EditRequest.deleteMany({ projectId }),
+    ]);
+    res.json({ message: `Project "${project.name}" and all related data deleted` });
   } catch (err) {
     logger.error('Project', 'Delete project error', { error: String(err) });
     res.status(500).json({ error: 'Failed to delete project' });
